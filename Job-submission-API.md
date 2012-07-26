@@ -1,4 +1,3 @@
-#simple example
 #toto
 #tata
 
