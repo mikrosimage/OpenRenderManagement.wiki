@@ -1,5 +1,4 @@
-toto
-
+  
 # A simple example
 
 Let's write a job that will execute the 'ls' command :
