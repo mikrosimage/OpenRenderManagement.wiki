@@ -1,5 +1,4 @@
-#toto
-#tata
+## A simple example 
 
 Let's write a job that will execute the 'ls' command :
 
@@ -26,7 +25,7 @@ graph = Graph(name, task)
 graph.submit("puliserver", 8004)
 ```
 
-# How to specify the need of a rendering license
+## How to specify the need of a rendering license
 
 You must specify the argument `lic` for the Task :
 
@@ -40,7 +39,7 @@ To specify the need of multiple licenses on a single task :
 
 `task = Task(name, runner=runner, arguments=arguments, lic=”maya&shave”)`
 
-# Write more complex jobs
+## Write more complex jobs
 
 If you want to dispatch a job composed of 4 tasks, rather than submit 4 graphs, you can regroup these tasks under a TaskGroup and add this TaskGroup to the Graph :
 
@@ -79,7 +78,7 @@ graph = Graph("complex job", taskGroup)
 graph.submit("puliserver", 8004)
 ```
 
-# Write jobs with dependencies
+## Write jobs with dependencies
 
 If you need to have a job wait for the outcome of another job, here's how to do it :
 
