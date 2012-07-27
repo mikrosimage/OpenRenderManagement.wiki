@@ -80,3 +80,34 @@ class TestRunner(CommandRunner):
 ```
 
 ## The helper module
+
+`PuliActionHelper.decompose(start, end, packetSize, callback)`
+Cette méthode sert à décomposer une tâche en plusieurs commandes en se basant sur les paramètres start, end et packetSize et en faisant appel à la méthode addCommand du callback.
+
+`PuliActionHelper.mapPath(path)`
+Mappe le chemin path en fonction de la plateforme actuelle. (utilise Luigi)
+
+`PuliActionHelper.getEnv(am_version, maya_version, shave_version, crowd_version, home, job, jobdrive, applis, use_shave, nuke_rep)`
+Retourne un dictionnaire contenant les variables d’environnement créées à partir des différentes versions passées en arguments. (utilise Luigi) 
+
+`PuliActionHelper.isLinux()`
+Retourne True si on est sur une plateforme linux.
+
+`PuliActionHelper.printStartLog(name, version)`
+Affiche un header contenant le nom de l’action fourni en argument, sa version, le nom de la machine actuelle ainsi que la date et l’heure.
+
+`PuliActionHelper.checkExistenceOrCreateDir(path, name)`
+Vérifie l’existence du chemin path et crée les dossiers le cas échéant. 
+name est une description du path (par exemple ‘render dir’).
+
+`PuliActionHelper.execute(cmdArgs, env)`
+Lance un nouveau process avec le tableau d’arguments cmdArgs et en utilisant le dictionnaire env contenant les variables d’environnement.
+Retourne le code de retour de la commande, s’il existe.
+
+`PuliActionHelper.buildMayaCommand(mikserActionScript, arguments, additionalArguments, env)`
+Retourne un tableau contenant les arguments pour une commande de rendu maya.
+mikserActionScript correspond au nom du script python se trouvant dans /s/apps/lin/maya/scripts/ et permettant de setter les attributs sur la scène maya.
+arguments est le dictionnaire d’arguments pour le script python et additionalArguments est un tableau contenant les chemins du projet et de la scène maya.
+
+`PuliActionHelper.buildNukeCommand(arguments, localNukeScene)`
+Retourne un tableau contenant les arguments pour une commande de rendu nuke.
