@@ -71,26 +71,3 @@ These will tell Puli to init itself with the database that was previously create
 
 If you want to erase the database in order to have a clean start, reset these parameters to the values in the installation section.
 
-
-RELEASE NOTES
--------------
-
-
-KNOWN ISSUES
-------------
-
-The model needs a bit of a refactoring. It has been designed several years ago to address some use-cases that are no longer relevant.
-It can be more simple and straightforward than it is now.
-
-Several aspects of the worker can be optimized (like the handling of status and completion update, and the interaction between the cmdwatcher and the process)
-
-
-LICENSING
----------
-
-Puli is distributed using the modified BSD license. Please read the "LICENSE" file for the legal wording.
-
-Long story short, Puli is free, as well as freely modifiable and redistributable.
-
-You may use part or all of it in your own applications, whether proprietary or open, free or commercial or not.
-
