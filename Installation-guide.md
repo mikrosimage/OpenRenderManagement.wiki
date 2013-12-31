@@ -1,6 +1,7 @@
-# SYSTEM PREREQUISITES
+## SYSTEM PREREQUISITES
 
 Currently, Puli is only supported on Linux (32 or 64 bits).
+It was successfully tested with OpenSuse and RedHat.
 
 Linux packages :
 
@@ -12,9 +13,9 @@ Python 2.6+ with following modules :
 * python-tornado
 MySQL server 5.0+
 
-# INSTALLATION
+## INSTALLATION
 
-## Creation of the database
+### Creation of the database
 
 Execute the following mysql commands to create the database and the dedicated user:
 
@@ -24,7 +25,7 @@ grant all privileges on pulidb.*
       to 'puliuser'@'localhost' 
       identified by 'yourpasswd' with grant option;
 
-## Installation and configuration
+### Installing programs
 
 Choose where will be your INSTALL dir, it can be either on a shared network or locally on each computer (recommended for the central dispatcher).
 For example INSTALL dir might be **/opt/puli**, just make sure this dir is in your PYTHONPATH.
@@ -34,7 +35,9 @@ In addition, you can copy the **tools** folder to your install dir. It contains 
 
 Create the folders **conf** and **logs** in the install dir.
 
-The settings are located in the file **INSTALL_DIR**/octopus/dispatcher/settings.py.
+### Configuring for the first start
+
+The settings are defined in the file **INSTALL_DIR**/octopus/dispatcher/settings.py.
 
 Please check the following settings:
 
