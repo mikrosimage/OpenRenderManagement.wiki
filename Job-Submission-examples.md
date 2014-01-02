@@ -192,6 +192,91 @@ graph.submit("pulitest", 8004)
 ### 6. Creating various dependencies
 
 Let's review several graphs illustrating the types of dependencies that can be set.
-1. a task waits the end of a taskgroup
-2. a taskgroup waits the end of a task
-3. a taskgroup waits the end of a taskgroup
+We have already seen the possibility of setting dependencies between tasks in [A chain of tasks][3-a-chain-of-tasks] and [A diamond shaped graph][4-a-diamond-shaped-graph]  
+
+From puli's point of view, dependencies can only be set on a task, not a taskgroup.  
+During the creation of a graph however, dependencies can be set on task or taskgroups indifferently.  
+When the graph is submitted, a preprocess will identify the dependencies on taskgroups to resolve them in terms of tasks.
+
+For instance, given the following structure:  
+
+    task1  
+    taskgroup1  
+      - task2  
+      - task3  
+
+The dependency:  
+
+    taskgroup1 depends on task1
+
+will, at submit time, become:  
+
+    task2 depends on task1
+    task3 depends on task1
+
+Here are the types of dependencies that will we check:
+1. a task waits the end of another task  
+2. a task waits the end of a taskgroup  
+3. a taskgroup waits the end of a task  
+4. a taskgroup waits the end of a taskgroup  
+
+```
+# coding: utf-8
+
+from puliclient import Task, Graph
+
+defaultArgs =  { "cmd":"sleep 8", "start":1, "end":3, "packetSize":1, "prod":"test", "shot":"test" }
+defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
+
+#
+# 1. a task waits the end of another task
+#
+graph = Graph('1st case')
+task1 = graph.addNewTask( name="task1", arguments=defaultArgs, decomposer=defaultDecomposer )
+task2 = graph.addNewTask( name="task2", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+graph.addEdges( [(task1, task2)] )
+graph.submit("pulitest", 8004)
+
+#
+# 2. a task waits the end of a taskgroup
+#
+graph = Graph('2nd case')
+tg1 = graph.addNewTaskGroup( name="TG1" )
+tg1.addNewTask( name="task1", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg1.addNewTask( name="task2", arguments=defaultArgs, decomposer=defaultDecomposer )
+task3 = graph.addNewTask( name="task3", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+graph.addEdges( [(tg1, task3)] )
+graph.submit("pulitest", 8004)
+
+#
+# 3. a taskgroup waits the end of a task
+#
+graph = Graph('3rd case')
+tg1 = graph.addNewTaskGroup( name="TG1" )
+tg1.addNewTask( name="task1", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg1.addNewTask( name="task2", arguments=defaultArgs, decomposer=defaultDecomposer )
+task3 = graph.addNewTask( name="task3", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+graph.addEdges( [ (task3, tg1) ] )
+graph.submit("pulitest", 8004)
+
+#
+# 4. a taskgroup waits the end of another taskgroup
+#
+graph = Graph('4th case')
+tg1 = graph.addNewTaskGroup( name="TG1" )
+tg1.addNewTask( name="task1", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg1.addNewTask( name="task2", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+tg2 = graph.addNewTaskGroup( name="TG2" )
+tg2.addNewTask( name="task3", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg2.addNewTask( name="task4", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+graph.addEdges( [(tg2, tg1)] )
+
+# Dependencies between taskgroups are in fact dependencies between each subtasks of a group.
+# This "process" is executed when submitting the graph.
+graph.submit("pulitest", 8004)
+```
