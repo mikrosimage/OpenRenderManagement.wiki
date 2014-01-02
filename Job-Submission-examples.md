@@ -148,3 +148,41 @@ graph.addEdges( [
 graph.submit("pulitest", 8004)
 
 ```
+
+### 5. A multi-level graph
+
+Let's create a graph composed of task groups and tasks.
+A taskgroup has no execution of itself, it can be viewed as a container for tasks.
+A task is an element composed of one or several commands.
+
+The graph will have the following structure:
+
+    multi-level
+      |-taskgroup1
+      |   |-task1.1
+      |   |-task1.2
+      |   `-task1.3
+      `-taskgroup2
+          |-task2.1
+          `-task2.2
+
+```
+# coding: utf-8
+from puliclient import *
+
+defaultArgs = { "cmd":"sleep 5", "start":1, "end":1, "packetSize":1, "prod":"test", "shot":"test" }
+defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
+
+graph = Graph('multi-level')
+
+tg1 = graph.addNewTaskGroup( name="taskgroup1" )
+tg1.addNewTask( name="task1.1", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg1.addNewTask( name="task1.2", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg1.addNewTask( name="task1.3", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+tg2 = graph.addNewTaskGroup( name="taskgroup2" )
+tg2.addNewTask( name="task2.1", arguments=defaultArgs, decomposer=defaultDecomposer )
+tg2.addNewTask( name="task2.2", arguments=defaultArgs, decomposer=defaultDecomposer )
+
+graph.submit("pulitest", 8004)
+```
