@@ -1,3 +1,5 @@
+### Presentation
+
 A job consists of a set of processes that will be submitted on Puli server. The processes will be handled by the server and dispatched to specific render nodes (workers) across the network.  
 Depending on the construction of the job, several processes might be run in parallel in order to make the better use of a renderfarm.
 
@@ -7,22 +9,15 @@ A **TaskGroup** represents a group of tasks, a taskgroup has no execution of its
 A **Task** is a logical element having one or more commands to execute on a render node.  
 A **Command** is the lowest execution level, it is ultimately a computer command to be started on the worker machine, for instance: `ls`, `kick myfile.ass`, `ffmpeg -i myfile.avi -vc h263 out.avi` ...
 
-Graph:
-- name
-- pool
-
-TaskGroup:
-- name
-
-Task:
-- name
-- runner
-- decomposer
-- dictionnary of arguments
-- dictionnary of tags
-
-Command:
-- arguments
+For a common pipeline, users will create and use graphs like this one:  
+* MyShot
+  - preprocess (a task with a single command creating an aggregated scene file)
+  - render (a task containing the actual rendering commands)
+    - command: render frame 1
+    - command: render frame 2
+      ...
+    - command: render frame n
+  - postprocess ( a task with an ffmpeg command to create a movie from the rendered sequence)
 
 ### A simple example 
 
@@ -32,24 +27,60 @@ Let's write a job that will execute the 'ls' command :
 # coding: utf-8
 from puliclient import Task, Graph
 
+# First we create a graph
+graph = Graph( 'a simple graph' )
+
 # To define a Task, we need 3 arguments :
-# - its name
-name = "list job"
-
-# - a runner is a python class that defines the workflow execution for a given job type. Here, we will use GenericRunner, which simply executes a command line.
-runner = "puliclient.contrib.generic.GenericRunner"
-
-# - an arguments dict 
+#   - its name
+#   - a runner is a python class that defines the workflow execution for a given job type. 
+#     Here, we will use GenericRunner, which simply executes a command line.
+#   - an arguments dict 
+name      = "list job"
+runner    = "puliclient.contrib.generic.GenericRunner"
 arguments = {"cmd": "ls"}
 
-task = Task(name, runner=runner, arguments=arguments)
-
-# Then, we define the submission Graph with the previously defined task
-graph = Graph(name, task)
+# Then add a new task to the graph
+graph.addNewTask( name, runner=runner, arguments=arguments )
 
 # Finally submit the graph to the server
 graph.submit("puliserver", 8004)
 ```
+
+
+### Definition of the API elements
+
+Full documentation available in the `Puli/docs` folder of the repository.
+
+**Graph**:  
+Data structure to submit to Puli server. It describes one or several tasks that will be executed on the renderfarm.  
+Most important graph attributes are:
+- a name
+- an optionnal root task or taskgroup
+- an optionnal pool of workers to be executed on
+- an optionnal maxRN: the maximum number of workers to use in parallel for the graph.
+
+**TaskGroup**:
+A node of a graph that can contain other nodes: taskgroups or tasks
+It has a name and other arguments similar to the task's arguments.
+
+**Task**:
+A node of the node that can contain commands i.e. processes that will be executed on a rendernode.
+Important attributes are:
+- name
+- runner: a class defining the workflow execution for a given job type
+- decomposer: a class creating actual commands for a new task (using its arguments dict)
+- arguments: a dictionnary containing useful values for the decomposer to generate apprpriate commands
+- tags: a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedBack_
+- dispatchKey: the priority of this task
+- ramUse: the minimum amount of memory needed to handle this task
+- lic: one or several licences constraint
+- timer: a timer to delay the beginning of this task
+- minNbCores: the minimum number of cores needed to handle this task
+- maxNbCores: the maximum number of cores needed to handle this task
+
+**Command**:
+- arguments
+
 
 ### How to specify the need of a rendering license
 
