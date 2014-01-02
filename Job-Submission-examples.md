@@ -188,3 +188,10 @@ tg2.addNewTask( name="task2.2", arguments=defaultArgs, decomposer=defaultDecompo
 
 graph.submit("pulitest", 8004)
 ```
+
+### 6. Creating various dependencies
+
+Let's review several graphs illustrating the types of dependencies that can be set.
+1. a task waits the end of a taskgroup
+2. a taskgroup waits the end of a task
+3. a taskgroup waits the end of a taskgroup
