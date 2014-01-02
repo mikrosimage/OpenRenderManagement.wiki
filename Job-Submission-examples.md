@@ -92,17 +92,16 @@ graph.submit(host="puliserver")
 
 Let's create a graph with dependencies.
 The graph shape will look like this:
-```
-    A  
-   / \  
-  B   C  
-   \ /  
-    D  
-```
+
+      A  
+     / \  
+    B   C  
+     \ /  
+      D  
+
 In this example we will review several ways to add task or taskgroups.  
-1. create a task object and add it to the graph  
-   adding an elem to the graph can be done one elem at a time or with a list of elements)  
-2. create a task object directly on a graph (**recommanded**)  
+1. Create a task object and add it to the graph. Adding an elem to the graph can be done one elem at a time or with a list of elements)  
+2. Create a task object directly on a graph (**recommended**)  
 
 ```
 # coding: utf-8
