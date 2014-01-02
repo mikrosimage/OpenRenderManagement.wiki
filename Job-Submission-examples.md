@@ -166,6 +166,8 @@ The graph will have the following structure:
           |-task2.1
           `-task2.2
 
+There is no restriction for the depth of the resulting structure. Dependencies can be set between tasks and taskgroups without restriction.
+
 ```
 # coding: utf-8
 from puliclient import *
