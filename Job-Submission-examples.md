@@ -1,12 +1,41 @@
-### Sequence Graph
+
+### 1. Simple Graph
+
+Let's write a graph to execute a single command.
+
+```
+# coding: utf-8
+from puliclient import Task, Graph
+
+# First we create a graph
+graph = Graph( 'a simple graph' )
+
+# To define a Task, we need 3 arguments :
+#   - its name
+#   - a runner is a python class that defines the workflow execution for a given job type. 
+#     Here, we will use GenericRunner, which simply executes a command line.
+#   - an arguments dict 
+name = "list job"
+runner = "puliclient.contrib.generic.GenericRunner"
+arguments = {"cmd": "ls"}
+
+# Then add a new task to the graph
+graph.addNewTask( name, runner=runner, arguments=arguments )
+
+# Finally submit the graph to the server
+graph.submit("puliserver", 8004)
+```
+
+### 2. Sequence Graph
 
 Let's write a graph to execute a sequence of commands.
+
 This is useful to repeat a given process with several attributes changes.
 For instance we might want to render frame sequence for an animated movie.
 
 ```
 # coding: utf-8
-from puliclient import Task, Graph, GraphDumper
+from puliclient import Task, Graph
 
 # Common arguments for a job are:
 #  - cmd: String indicating command line to execute
