@@ -64,10 +64,10 @@ A node of a graph that can contain other nodes: taskgroups or tasks
 It has a name and other arguments similar to the task's arguments.
 
 **Task**:  
-A node of the node that can contain commands i.e. processes that will be executed on a rendernode.
-Important attributes are:
+A node of the node that can contain commands i.e. processes that will be executed on a rendernode.  
+Important properties are:
 
-Attribute | Role
+Property | Role
 ---|:---
 runner | a class defining the workflow execution for a given job type
 decomposer|a class creating actual commands for a new task (using its arguments dict)
@@ -80,8 +80,7 @@ timer|a timer to delay the beginning of this task
 minNbCores|the minimum number of cores needed to handle this task
 maxNbCores|the maximum number of cores needed to handle this task
 
-**Command**:  
-- arguments
+
 
 ### How to setup common values of the **tags** dict
 This dictionnary can hold custom tags but some _specific_ tags are used by Puli and its GUI tool FeedBack.  
@@ -106,103 +105,15 @@ You must specify the argument `lic` for the Task :
 
 `task = Task(name, runner=runner, arguments=arguments, lic=”maya”)`
 
-This will tell Puli that in order to allow the attribution of a command of this task to a rendernode, it will first need to check if there is a license available.
-The max number of available licenses is set by the renderfarmer. Every time a command is sent to a rendernode, the counter of the relevant license is incremented. 
-When no more license is available, Puli will wait until a command that uses a token terminates.
+This will tell Puli that in order to allow the attribution of a command of this task to a rendernode, it will first need to check if there is a license available.  
+The max number of available licenses is set by the renderfarmer. Every time a command is sent to a rendernode, the counter of the relevant license is incremented.   
+When no more license is available, Puli will wait until a command that uses a token terminates.  
 
 To specify the need of multiple licenses on a single task :
 
 `task = Task(name, runner=runner, arguments=arguments, lic=”maya&shave”)`
 
+
 ### Write more complex jobs
 
-If you want to dispatch a job composed of 4 tasks, rather than submit 4 graphs, you can regroup these tasks under a TaskGroup and add this TaskGroup to the Graph :
-
-```
-# coding: utf-8
-from puliclient import Task, TaskGroup, Graph
-
-runner = "puliclient.contrib.generic.GenericRunner"
-
-# Create the tasks A, B, C and D
-nameA = "hello world task A"
-argumentsA = {"cmd": "echo Hello, A-World!"}
-taskA = Task(nameA, runner=runner, arguments=argumentsA)
-
-nameB = "hello world task B"
-argumentsB = {"cmd": "echo Hello, B-World!"}
-taskB = Task(nameB, runner=runner, arguments=argumentsB)
-
-nameC = "hello world task C"
-argumentsC = {"cmd": "echo Hello, C-World!"}
-taskC = Task(nameC, runner=runner, arguments=argumentsC)
-
-nameD = "hello world task D"
-argumentsD = {"cmd": "echo Hello, D-World!"}
-taskD = Task(nameD, runner=runner, arguments=argumentsD)
-
-# Create the TaskGroup that will hold all 4 tasks
-taskGroup = TaskGroup("complex job")
-taskGroup.addTask(taskA)
-taskGroup.addTask(taskB)
-taskGroup.addTask(taskC)
-taskGroup.addTask(taskD)
-
-# Create and submit the graph to the dispatcher
-graph = Graph("complex job", taskGroup)
-graph.submit("puliserver", 8004)
-```
-
-### Write jobs with dependencies
-
-If you need to have a job wait for the outcome of another job, here's how to do it :
-
-```
-# coding: utf-8
-from puliclient import Task, TaskGroup, Graph, DONE
-
-# Create the tasks A, B, C and D
-nameA = "hello world task A"
-runnerA = "puliclient.contrib.generic.GenericRunner"
-argumentsA = {"cmd": "echo Hello, A-World! && sleep 10"}
-taskA = Task(nameA, runner=runnerA, arguments=argumentsA)
-
-nameB = "hello world task B"
-runnerB = "puliclient.contrib.generic.GenericRunner"
-argumentsB = {"cmd": "echo Hello, B-World! && sleep 10"}
-taskB = Task(nameB, runner=runnerB, arguments=argumentsB)
-
-nameC = "hello world task C"
-runnerC = "puliclient.contrib.generic.GenericRunner"
-argumentsC = {"cmd": "echo Hello, C-World! && sleep 10"}
-taskC = Task(nameC, runner=runnerC, arguments=argumentsC)
-
-nameD = "hello world task D"
-runnerD = "puliclient.contrib.generic.GenericRunner"
-argumentsD = {"cmd": "echo Hello, D-World! && sleep 10"}
-taskD = Task(nameD, runner=runnerD, arguments=argumentsD)
-
-# Declare the dependencies: D depends on B and C which themselves depend on A
-#
-#   +---+---+---+
-#   |   | B |   |
-#   | D +---+ A |
-#   |   | C |   |
-#   +---+---+---+
-#
-taskB.dependsOn(taskA, [DONE])
-taskC.dependsOn(taskA, [DONE])
-taskD.dependsOn(taskB, [DONE])
-taskD.dependsOn(taskC, [DONE])
- 
-# Create the TaskGroup
-taskGroup = TaskGroup("complex job")
-taskGroup.addTask(taskA)
-taskGroup.addTask(taskB)
-taskGroup.addTask(taskC)
-taskGroup.addTask(taskD)
-
-# Submit the graph
-graph = Graph("complex job", taskGroup)
-url, message = graph.submit("puliserver", 8004)
-```
+Several examples are given in the [following guide](#submission-examples).
