@@ -1,3 +1,27 @@
+A job consists of a set of processes that will be submitted on Puli server. The processes will be handled by the server and dispatched to specific render nodes (workers) across the network.  
+Depending on the construction of the job, several processes might be run in parallel in order to make the better use of a renderfarm.
+
+A job is represented with a Directed Acyclic Graph (or DAG). Each node is a Task or a Taskgroup, each vertex is a dependency between two nodes.  
+
+A **TaskGroup** represents a group of tasks, a taskgroup has no execution of itself, it is only a 'folder' container.  
+A **Task** is a logical element having one or more commands to execute on a render node.  
+A **Command** is the lowest execution level, it is ultimately a computer command to be started on the worker machine, for instance: `ls`, `kick myfile.ass`, `ffmpeg -i myfile.avi -vc h263 out.avi` ...
+
+Job:
+- name
+- pool
+
+Taskgroup:
+- name
+
+Task:
+- name
+- runner
+- decomposer
+- dictionnary of arguments
+- dictionnary of tags
+
+
 ### A simple example 
 
 Let's write a job that will execute the 'ls' command :
