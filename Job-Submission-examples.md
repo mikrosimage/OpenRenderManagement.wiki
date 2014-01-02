@@ -192,7 +192,7 @@ graph.submit("pulitest", 8004)
 ### 6. Creating various dependencies
 
 Let's review several graphs illustrating the types of dependencies that can be set.
-We have already seen the possibility of setting dependencies between tasks in [A chain of tasks][3-a-chain-of-tasks] and [A diamond shaped graph][4-a-diamond-shaped-graph]  
+We have already seen the possibility of setting dependencies between tasks in [A chain of tasks](job-submission-examples/#3-a-chain-of-tasks) and [A diamond shaped graph](job-submission-examples/#4-a-diamond-shaped-graph).
 
 From puli's point of view, dependencies can only be set on a task, not a taskgroup.  
 During the creation of a graph however, dependencies can be set on task or taskgroups indifferently.  
