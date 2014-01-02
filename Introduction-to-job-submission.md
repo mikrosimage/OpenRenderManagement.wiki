@@ -8,6 +8,7 @@ A job is represented with a Directed Acyclic Graph (or DAG). Each vertex is a **
 A **TaskGroup** represents a group of tasks, a taskgroup has no execution of itself, it is only a 'folder' container.  
 A **Task** is a logical element having one or more commands to execute on a render node.  
 A **Command** is the lowest execution level, it is ultimately a computer command to be started on the worker machine, for instance: `ls`, `kick myfile.ass`, `ffmpeg -i myfile.avi -vc h263 out.avi` ...
+**Commands** are usally not created directly in the submission script, there are more often created by a _decomposer_ object (related to a **Task**)
 
 For a common pipeline, users will create and use graphs like this one:  
 * MyShot
@@ -54,7 +55,6 @@ Full documentation available in the `Puli/docs` folder of the repository.
 **Graph**:  
 Data structure to submit to Puli server. It describes one or several tasks that will be executed on the renderfarm.  
 Most important graph attributes are:
-- a name
 - an optionnal root task or taskgroup
 - an optionnal pool of workers to be executed on
 - an optionnal maxRN: the maximum number of workers to use in parallel for the graph.
@@ -66,9 +66,8 @@ It has a name and other arguments similar to the task's arguments.
 **Task**:  
 A node of the node that can contain commands i.e. processes that will be executed on a rendernode.
 Important attributes are:
-- name
-- runner: a class defining the workflow execution for a given job type
-- decomposer: a class creating actual commands for a new task (using its arguments dict)
+runner|a class defining the workflow execution for a given job type
+decomposer|a class creating actual commands for a new task (using its arguments dict)
 - arguments: a dictionnary containing useful values for the decomposer to generate apprpriate commands
 - tags: a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedBack_
 - dispatchKey: the priority of this task
