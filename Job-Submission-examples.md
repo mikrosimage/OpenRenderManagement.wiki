@@ -1,8 +1,8 @@
 ### Sequence Graph
 
 Let's write a graph to execute a sequence of commands.
-This is useful to repeat a given process with several attributes changes. For instance we might want to 
-render frame sequence for an animated movie.
+This is useful to repeat a given process with several attributes changes.
+For instance we might want to render frame sequence for an animated movie.
 
 ```
 # coding: utf-8
@@ -17,10 +17,12 @@ from puliclient import Task, Graph, GraphDumper
 defaultArgs =  { "cmd":"sleep 30", "start":1, "end":10, "packetSize":1, "prod":"test", "shot":"test" }
 
 # A decomposer will analyze the arguments and decompose the process into one or several commands.
-# GenericDecomposer will take into account: **start**, **end** and **packetSize** values to create several sub commands. Commands will go from **start** to **end** grouped by **packetSize** frames.
+# GenericDecomposer will take into account: **start**, **end** and **packetSize** values to create
+# several sub commands. Commands will go from **start** to **end** grouped by **packetSize** frames.
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
-# When creating a graph without a root task or taskgroup, a default taskgroup is created with the name of the graph
+# When creating a graph without a root task or taskgroup, a default taskgroup is created with the name 
+# of the graph
 graph = Graph('simpleGraph', poolName='default')
 
 # A task is created, decomposed and have its resulting commands attached
