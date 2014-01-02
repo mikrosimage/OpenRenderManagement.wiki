@@ -82,14 +82,17 @@ Important attributes are:
 - arguments
 
 ### How to setup common values of the **tags** dict
-This dictionnary can hold custom tags but some _specific_ tags are used by Puli and its GUI tool FeedBack.
-type: allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...) 
-prod: a production name, allows to sort/filter jobs by production
-shot: a shot name (previously "plan"), used to sort jobs
-plan: DEPRECATED, use shot instead
-nbFrames: uses in GUI when estimating average frame time and ETA
-imageFolder: if specified, allows to open resulting images in a sequence viewer from GUI
-paused: allows to submit a job whith a default status = "PAUSE"
+This dictionnary can hold custom tags but some _specific_ tags are used by Puli and its GUI tool FeedBack.  
+
+|Name | Role |
+| --- | :--- |
+| **type** | allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...) |
+| **prod** | a production name, allows to sort/filter jobs by production |
+| **shot** | a shot name (previously "plan"), used to sort jobs  |
+| **plan** | DEPRECATED, use shot instead | 
+| **nbFrames** | uses in GUI when estimating average frame time and ETA | 
+| **imageFolder** | if specified, allows to open resulting images in a sequence viewer from GUI |
+| **paused** | allows to submit a job whith a default status = "PAUSE" |
 
 Here is an example of a task created with a **tags** dict:  
 `task = Task( name, runner=runner, arguments=arguments, tags={“prod”:”blah”, ...} )`
