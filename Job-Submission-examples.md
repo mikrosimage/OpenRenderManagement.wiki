@@ -1,4 +1,3 @@
-
 ### 1. Simple Graph
 
 Let's write a graph to execute a single command.
@@ -15,8 +14,8 @@ graph = Graph( 'a simple graph' )
 #   - a runner is a python class that defines the workflow execution for a given job type. 
 #     Here, we will use GenericRunner, which simply executes a command line.
 #   - an arguments dict 
-name = "list job"
-runner = "puliclient.contrib.generic.GenericRunner"
+name      = "list job"
+runner    = "puliclient.contrib.generic.GenericRunner"
 arguments = {"cmd": "ls"}
 
 # Then add a new task to the graph
@@ -46,8 +45,8 @@ from puliclient import Task, Graph
 defaultArgs =  { "cmd":"sleep 30", "start":1, "end":10, "packetSize":1, "prod":"test", "shot":"test" }
 
 # A decomposer will analyze the arguments and decompose the process into one or several commands.
-# GenericDecomposer will take into account: **start**, **end** and **packetSize** values to create
-# several sub commands. Commands will go from **start** to **end** grouped by **packetSize** frames.
+# GenericDecomposer will take into account: start, end and packetSize values to create
+# several sub commands. Commands will go from start to end grouped by packetSize frames.
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
 # When creating a graph without a root task or taskgroup, a default taskgroup is created with the name 
