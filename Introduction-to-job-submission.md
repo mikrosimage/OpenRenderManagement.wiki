@@ -48,22 +48,22 @@ graph.submit("puliserver", 8004)
 ```
 
 
-### Definition of the API elements
+### API general presentation
 
 Full documentation available in the `Puli/docs` folder of the repository.
 
-**Graph**:  
+**Graph**  
 Data structure to submit to Puli server. It describes one or several tasks that will be executed on the renderfarm.  
 Most important graph attributes are:
 - an optionnal root task or taskgroup
 - an optionnal pool of workers to be executed on
 - an optionnal maxRN: the maximum number of workers to use in parallel for the graph.
 
-**TaskGroup**:  
+**TaskGroup**  
 A node of a graph that can contain other nodes: taskgroups or tasks
 It has a name and other arguments similar to the task's arguments.
 
-**Task**:  
+**Task**  
 A node of the node that can contain commands i.e. processes that will be executed on a rendernode.  
 Important properties are:
 
