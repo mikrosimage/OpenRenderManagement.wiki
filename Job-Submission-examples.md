@@ -1,7 +1,8 @@
-### A Simple sequence Graph
+### Sequence Graph
 
-A graph is created with only a name attribute (a default taskgroup will be created).
-Graph's method addNewTask() will create a 'sleep' task, decompose it to be executed as a sequence and attach it to the graph. Finally the graph is submitted on the server.
+Let's write a graph to execute a sequence of commands.
+This is useful to repeat a given process with several attributes changes. For instance we might want to 
+render frame sequence for an animated movie.
 
 ```
 # coding: utf-8
