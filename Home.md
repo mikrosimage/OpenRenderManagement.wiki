@@ -4,7 +4,7 @@ Welcome to the puli wiki!
 [Installation guide](https://github.com/mikrosimage/OpenRenderManagement/wiki/Installation-guide)
 
 ### API puliclient
-[Introduction to job submission](https://github.com/mikrosimage/OpenRenderManagement/wiki/Job-submission-API)  
+[Introduction to job submission](https://github.com/mikrosimage/OpenRenderManagement/wiki/Introduction-to-job-submission)  
 [Submission examples](https://github.com/mikrosimage/OpenRenderManagement/wiki/submission-examples)  
 
 ### Writing custom "Action scripts"
