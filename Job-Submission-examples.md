@@ -59,3 +59,33 @@ graph.addNewTask( name="my task", arguments=defaultArgs, decomposer=defaultDecom
 # Finally submit the graph to the server
 graph.submit("pulitest", 8004)
 ```
+
+
+
+### 3. A chain of tasks
+
+Let's create a graph with dependencies. The graph will have several tasks that will be executed in a specific order.
+
+```
+# coding: utf-8
+from puliclient import Task, Graph
+
+defaultArgs =  { "cmd":"sleep 15", "start":1, "end":5, "packetSize":1, "prod":"test", "shot":"test" }
+defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
+
+graph = Graph('simpleGraph')
+task1 = graph.addNewTask(name="task1", arguments=defaultArgs, decomposer=defaultDecomposer)
+task2 = graph.addNewTask(name="task2", arguments=defaultArgs, decomposer=defaultDecomposer)
+task3 = graph.addNewTask(name="task3", arguments=defaultArgs, decomposer=defaultDecomposer)    
+task4 = graph.addNewTask(name="task4", arguments=defaultArgs, decomposer=defaultDecomposer)    
+task5 = graph.addNewTask(name="task5", arguments=defaultArgs, decomposer=defaultDecomposer)    
+task6 = graph.addNewTask(name="task6", arguments=defaultArgs, decomposer=defaultDecomposer)    
+
+# Create a chain of dependencies, execution order will be: 
+# task1 > task4 > task3 > task2 > task5 > task6
+# A dependency is considered valid when a specific status is reached for the target task. 
+# The default status value is DONE.
+graph.addChain( [task1, task4, task3, task2, task5, task6] )
+
+graph.submit(host="puliserver")
+```
