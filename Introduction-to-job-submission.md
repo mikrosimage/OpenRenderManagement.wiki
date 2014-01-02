@@ -59,11 +59,11 @@ Most important graph attributes are:
 - an optionnal pool of workers to be executed on
 - an optionnal maxRN: the maximum number of workers to use in parallel for the graph.
 
-**TaskGroup**:
+**TaskGroup**:  
 A node of a graph that can contain other nodes: taskgroups or tasks
 It has a name and other arguments similar to the task's arguments.
 
-**Task**:
+**Task**:  
 A node of the node that can contain commands i.e. processes that will be executed on a rendernode.
 Important attributes are:
 - name
@@ -78,8 +78,21 @@ Important attributes are:
 - minNbCores: the minimum number of cores needed to handle this task
 - maxNbCores: the maximum number of cores needed to handle this task
 
-**Command**:
+**Command**:  
 - arguments
+
+### How to setup common values of the **tags** dict
+This dictionnary can hold custom tags but some _specific_ tags are used by Puli and its GUI tool FeedBack.
+type: allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...) 
+prod: a production name, allows to sort/filter jobs by production
+shot: a shot name (previously "plan"), used to sort jobs
+plan: DEPRECATED, use shot instead
+nbFrames: uses in GUI when estimating average frame time and ETA
+imageFolder: if specified, allows to open resulting images in a sequence viewer from GUI
+paused: allows to submit a job whith a default status = "PAUSE"
+
+Here is an example of a task created with a **tags** dict:  
+`task = Task( name, runner=runner, arguments=arguments, tags={“prod”:”blah”, ...} )`
 
 
 ### How to specify the need of a rendering license
