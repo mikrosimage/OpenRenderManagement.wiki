@@ -60,8 +60,6 @@ graph.addNewTask( name="my task", arguments=defaultArgs, decomposer=defaultDecom
 graph.submit("pulitest", 8004)
 ```
 
-
-
 ### 3. A chain of tasks
 
 Let's create a graph with dependencies. The graph will have several tasks that will be executed in a specific order.
@@ -88,4 +86,66 @@ task6 = graph.addNewTask(name="task6", arguments=defaultArgs, decomposer=default
 graph.addChain( [task1, task4, task3, task2, task5, task6] )
 
 graph.submit(host="puliserver")
+```
+
+### 4. A diamond shaped graph
+
+Let's create a graph with dependencies.
+The graph shape will look like this:
+```
+    A  
+   / \  
+  B   C  
+   \ /  
+    D  
+```
+In this example we will review several ways to add task or taskgroups.  
+1. create a task object and add it to the graph  
+   adding an elem to the graph can be done one elem at a time or with a list of elements)  
+2. create a task object directly on a graph (**recommanded**)  
+
+```
+# coding: utf-8
+from puliclient import *
+
+defaultArguments = { "cmd":"sleep 5", "start":1, "end":1, "packetSize":1, "prod":"test", "shot":"test" }
+defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
+
+graph = Graph('my job')
+
+#
+# Several ways to create and add nodes
+#
+
+# Create nodes detached from the graph
+A = Task(name="A", arguments=defaultArguments, decomposer=defaultDecomposer)
+B = Task(name="B", arguments=defaultArguments, decomposer=defaultDecomposer)
+C = Task(name="C", arguments=defaultArguments, decomposer=defaultDecomposer)
+
+# and add them in a list
+graph.addList( [A, B] )
+
+# Or elem by elem
+graph.add( C )
+
+# Or add elem directly in the graph
+D = graph.addNewTask( name="D", arguments=defaultArguments, decomposer=defaultDecomposer)
+
+# Create complex dependencies like a diamond shaped graph 
+# NB: default end status is [DONE]
+#    A  
+#   / \  
+#  B   C  
+#   \ /  
+#    D  
+
+graph.addEdges( [
+            (A, B),
+            (A, C),
+            (B, D),
+            (C, D)
+            ] )
+
+graph.submit("pulitest", 8004)
+
 ```
