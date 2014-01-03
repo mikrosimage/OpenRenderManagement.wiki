@@ -101,6 +101,9 @@ The graph shape will look like this:
      \ /  
       D  
 
+> **Note**: In puli's GUI however, all tasks will be presented on the same level.  
+> There is no consideration, here, of grouping tasks in a taskgroup.
+
 In this example we will review several ways to add task or taskgroups.  
 1. Create a task object and add it to the graph. Adding an elem to the graph can be done one elem at a time or with a list of elements)  
 2. Create a task object directly on a graph (**recommended**)  
@@ -168,6 +171,9 @@ The graph will have the following structure:
       `-taskgroup2
           |-task2.1
           `-task2.2
+
+> **Note**: Despite the fact that task and task groups are nested, there are no dependencies between these tasks.  
+> If puli finds enough available workers, all tasks might be processed concurrently.
 
 There is no restriction for the depth of the resulting structure. Dependencies can be set between tasks and taskgroups without restriction.
 
