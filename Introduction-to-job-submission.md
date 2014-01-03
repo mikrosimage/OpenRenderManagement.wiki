@@ -100,7 +100,7 @@ Here is an example of a task created with a **tags** dict:
 
 >**Note**: Feedback (Puli's GUI) expects to find several tags for each job to display useful information.  
 >To avoid having annoying warnings in Feedback, it is recommended to set the following tags:  
->**prod**, **shot** >and **nbFrames**
+>**prod**, **shot** and **nbFrames**
 
 ### How to specify the need of a rendering license
 
