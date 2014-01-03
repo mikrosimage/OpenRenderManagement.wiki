@@ -52,7 +52,7 @@ defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
 # When creating a graph without a root task or taskgroup, a default taskgroup is created with the name 
 # of the graph
-graph = Graph('simpleGraph', poolName='default')
+graph = Graph('simpleGraph', poolName='default', tags=defaultTags)
 
 # A task is created, decomposed and have its resulting commands attached
 graph.addNewTask( name="my task", arguments=defaultArgs, decomposer=defaultDecomposer, tags=defaultTags )
@@ -73,7 +73,7 @@ defaultArgs =  { "cmd":"sleep 15", "start":1, "end":5, "packetSize":1, "prod":"t
 defaultTags =  { "prod":"test", "shot":"test" }
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
-graph = Graph('simpleGraph')
+graph = Graph('simpleGraph', tags=defaultTags)
 task1 = graph.addNewTask(name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer)
 task2 = graph.addNewTask(name="task2", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer)
 task3 = graph.addNewTask(name="task3", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer)    
@@ -113,7 +113,7 @@ defaultArguments = { "cmd":"sleep 5", "start":1, "end":1, "packetSize":1, "prod"
 defaultTags =  { "prod":"test", "shot":"test" }
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
-graph = Graph('my job')
+graph = Graph('my job', tags=defaultTags)
 
 #
 # Several ways to create and add nodes
@@ -179,7 +179,7 @@ defaultArgs = { "cmd":"sleep 5", "start":1, "end":1, "packetSize":1, "prod":"tes
 defaultTags =  { "prod":"test", "shot":"test" }
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
-graph = Graph('multi-level')
+graph = Graph('multi-level', tags=defaultTags)
 
 tg1 = graph.addNewTaskGroup( name="taskgroup1" )
 tg1.addNewTask( name="task1.1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
@@ -236,7 +236,7 @@ defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 #
 # 1. a task waits the end of another task
 #
-graph = Graph('1st case')
+graph = Graph('1st case', tags=defaultTags)
 task1 = graph.addNewTask( name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
 task2 = graph.addNewTask( name="task2", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
 
@@ -246,7 +246,7 @@ graph.submit("pulitest", 8004)
 #
 # 2. a task waits the end of a taskgroup
 #
-graph = Graph('2nd case')
+graph = Graph('2nd case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
 tg1.addNewTask( name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
 tg1.addNewTask( name="task2", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
@@ -258,7 +258,7 @@ graph.submit("pulitest", 8004)
 #
 # 3. a taskgroup waits the end of a task
 #
-graph = Graph('3rd case')
+graph = Graph('3rd case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
 tg1.addNewTask( name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
 tg1.addNewTask( name="task2", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
@@ -270,7 +270,7 @@ graph.submit("pulitest", 8004)
 #
 # 4. a taskgroup waits the end of another taskgroup
 #
-graph = Graph('4th case')
+graph = Graph('4th case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
 tg1.addNewTask( name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
 tg1.addNewTask( name="task2", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
