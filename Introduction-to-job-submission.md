@@ -24,7 +24,7 @@ For a common pipeline, users will create and use graphs like this one:
 
 Let's write a job that will execute the 'ls' command :
 
-```
+```python
 # coding: utf-8
 from puliclient import Task, Graph
 
