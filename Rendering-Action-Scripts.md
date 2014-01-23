@@ -2,12 +2,12 @@
 
 A rendering action in Puli is a python class that control the execution of a command on a dedicated rendernode, also called a **Runner**.  
 It is often associated with a **Decomposer**: utility class in charge of creating several command for a particular job when it is a repetition.  
-For instance when rendering a sequence of frames with MtoA:
+
+For instance when rendering a sequence of frames with MtoA:  
 - a decomposer will create several commands attached the a task (generally with identical arguments)
 - a runner will be executed on each render node to actually launch the "kick" exec
 
-Several runners and a default decomposer are available to fill common use case but other needs can arise.
-
+Several runners and a default decomposer are available to fill common use case but other needs can arise.  
 **In most cases, a TD will only create new runners for specific execution and use the DefaultTaskDecomposer available.**
 
 
