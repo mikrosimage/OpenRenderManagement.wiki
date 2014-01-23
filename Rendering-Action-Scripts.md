@@ -24,7 +24,7 @@ Runner characteristics:
   - more information below
 
 
-```
+```python
 class TestRunner(CommandRunner):
     def execute(self, arguments, updateCompletion, updateMessage):
         helper = PuliActionHelper()
