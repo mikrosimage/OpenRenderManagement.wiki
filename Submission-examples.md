@@ -2,7 +2,7 @@
 
 Let's write a graph to execute a single command.
 
-```
+```python
 # coding: utf-8
 from puliclient import Task, Graph
 
@@ -32,7 +32,7 @@ Let's write a graph to execute a sequence of commands.
 This is useful to repeat a given process with several attributes changes.
 For instance we might want to render frame sequence for an animated movie.
 
-```
+```python
 # coding: utf-8
 from puliclient import Task, Graph
 
@@ -65,7 +65,7 @@ graph.submit("pulitest", 8004)
 
 Let's create a graph with dependencies. The graph will have several tasks that will be executed in a specific order.
 
-```
+```python
 # coding: utf-8
 from puliclient import Task, Graph
 
@@ -108,7 +108,7 @@ In this example we will review several ways to add task or taskgroups.
 1. Create a task object and add it to the graph. Adding an elem to the graph can be done one elem at a time or with a list of elements)  
 2. Create a task object directly on a graph (**recommended**)  
 
-```
+```python
 # coding: utf-8
 from puliclient import *
 
@@ -177,7 +177,7 @@ The graph will have the following structure:
 
 There is no restriction for the depth of the resulting structure. Dependencies can be set between tasks and taskgroups without restriction.
 
-```
+```python
 # coding: utf-8
 from puliclient import *
 
@@ -230,7 +230,7 @@ Here are the types of dependencies that will we check:
 3. a taskgroup waits the end of a task  
 4. a taskgroup waits the end of a taskgroup  
 
-```
+```python
 # coding: utf-8
 
 from puliclient import Task, Graph
