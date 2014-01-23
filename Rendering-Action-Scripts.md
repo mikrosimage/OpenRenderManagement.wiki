@@ -59,13 +59,14 @@ class TestRunner(CommandRunner):
         updateCompletion(1)    
 ```
 
-## The Decomposer
+## Default Decomposer
 
 With Puli, tasks are split in one or more commands that will be executed concurrently on several machines.
 A `Decomposer` is a python class that generates these commands from a task.
 For example, say we want to split a Task that has a `START` and `END` into chunks of `PACKET_SIZE`, here's our Decomposer :
 
-```
+
+```python
 # coding: utf-8
 from puliclient.jobs import TaskDecomposer
 from puliclient.contrib.helper.helper import PuliActionHelper
@@ -93,7 +94,7 @@ class TestDecomposer(TaskDecomposer):
 
 Now that we have our Decomposer, we will set it on the Task like this :
 
-```
+```python
 name = "25 commands with 4 frames per command"
 args = {"START": 1, "END": 100, "PACKET_SIZE": 4}
 task = Task(name, arguments=args, decomposer="test.TestDecomposer")
@@ -132,7 +133,6 @@ name est une description du path (par exemple ‘render dir’).
 
 Lance un nouveau process avec le tableau d’arguments cmdArgs et en utilisant le dictionnaire env contenant les variables d’environnement.
 Retourne le code de retour de la commande, s’il existe.
-
 
 
 `PuliActionHelper.buildMayaCommand(mikserActionScript, arguments, additionalArguments, env)`
