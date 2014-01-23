@@ -128,9 +128,12 @@ Vérifie l’existence du chemin path et crée les dossiers le cas échéant.
 name est une description du path (par exemple ‘render dir’).
 
 `PuliActionHelper.execute(cmdArgs, env)`
+`PuliActionHelper.executeWithTimeout(cmdArgs, env, timeout)`
 
 Lance un nouveau process avec le tableau d’arguments cmdArgs et en utilisant le dictionnaire env contenant les variables d’environnement.
 Retourne le code de retour de la commande, s’il existe.
+
+
 
 `PuliActionHelper.buildMayaCommand(mikserActionScript, arguments, additionalArguments, env)`
 
