@@ -11,7 +11,44 @@ Several runners and a default decomposer are available to fill common use case b
 **In most cases, a TD will only create new runners for specific execution and use the DefaultTaskDecomposer available.**
 
 
-A rendering action in Puli is composed of 2 classes : a decomposer and a runner.
+## The Runner
+
+It's a class that defines the execution workflow for each command.
+
+```
+class TestRunner(CommandRunner):
+    def execute(self, arguments, updateCompletion, updateMessage):
+        helper = PuliActionHelper()
+
+        # arguments corresponds to the dict that we added to the command in the Decomposer (cmdArgs)
+
+        # if necessary, we can map path (for cross platform rendering)
+        prodPath = helper.mapPath(arguments[PROJECT])
+
+        # here we get the appropriate env for our rendering process
+        env = helper.getEnv(am_version=arguments[ARNOLD_VERSION],       
+                            maya_version=arguments[MAYA_VERSION],       
+                            shave_version=arguments[SHAVE_VERSION],
+                            crowd_version=’’,
+                            home=os.environ["HOME"], 
+                            job=os.path.basename(prodPath), 
+                            jobdrive=os.path.dirname(prodPath), 
+                            applis=helper.mapPath("/s/apps/lin"),
+                            use_shave=0)
+
+        # tells Puli that we are at 10% completion :
+        updateCompletion(0.1)
+
+        # 
+        argsList = []
+        for arg, value in arguments.items():
+            argsList += [arg, value]
+                         
+        helper.execute(argsList, env=env)
+
+        # tells Puli that this command is now done
+        updateCompletion(1)    
+```
 
 ## The Decomposer
 
@@ -53,44 +90,6 @@ args = {"START": 1, "END": 100, "PACKET_SIZE": 4}
 task = Task(name, arguments=args, decomposer="test.TestDecomposer")
 ```
 
-## The Runner
-
-It's a class that defines the execution workflow for each command.
-
-```
-class TestRunner(CommandRunner):
-    def execute(self, arguments, updateCompletion, updateMessage):
-        helper = PuliActionHelper()
-
-        # arguments corresponds to the dict that we added to the command in the Decomposer (cmdArgs)
-
-        # if necessary, we can map path (for cross platform rendering)
-        prodPath = helper.mapPath(arguments[PROJECT])
-
-        # here we get the appropriate env for our rendering process
-        env = helper.getEnv(am_version=arguments[ARNOLD_VERSION],       
-                            maya_version=arguments[MAYA_VERSION],       
-                            shave_version=arguments[SHAVE_VERSION],
-                            crowd_version=’’,
-                            home=os.environ["HOME"], 
-                            job=os.path.basename(prodPath), 
-                            jobdrive=os.path.dirname(prodPath), 
-                            applis=helper.mapPath("/s/apps/lin"),
-                            use_shave=0)
-
-        # tells Puli that we are at 10% completion :
-        updateCompletion(0.1)
-
-        # 
-        argsList = []
-        for arg, value in arguments.items():
-            argsList += [arg, value]
-                         
-        helper.execute(argsList, env=env)
-
-        # tells Puli that this command is now done
-        updateCompletion(1)    
-```
 
 ## The helper module
 
