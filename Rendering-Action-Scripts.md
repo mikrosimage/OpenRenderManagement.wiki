@@ -14,6 +14,15 @@ Several runners and a default decomposer are available to fill common use case b
 ## The Runner
 
 It's a class that defines the execution workflow for each command.
+Runner characteristics:
+- starts **execute** method when started on a rendernode
+- can define several **arguments requirements**
+- can call utility **PuliActionHelper** to access several useful tools, for instance:
+  - getting a command environment
+  - printing log with default formatting
+  - using a timeout on its execution
+  - more information below
+
 
 ```
 class TestRunner(CommandRunner):
