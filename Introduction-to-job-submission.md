@@ -120,3 +120,10 @@ To specify the need of multiple licenses on a single task :
 ### Write more complex jobs
 
 Several examples are given in the [following guide](submission-examples).
+
+
+
+### NOTES
+- timeout can ba handled via the runner class
+- hard timeout can also be set on the worker via the CommandWatcher start module
+
