@@ -62,7 +62,52 @@ class TestRunner(CommandRunner):
 ## Default Decomposer
 
 With Puli, tasks are split in one or more commands that will be executed concurrently on several machines.
-A `Decomposer` is a python class that generates these commands from a task.
+A `Decomposer` is a python class, attached to a Task that generates these commands.
+
+A default decomposer is shipped with the API and should cover most of your needs.
+It has useful facilities to create one or several commands given specific fields.
+
+When creating a task a user usually uses the following call:
+
+```python
+name = "MyTask"
+args = {"start": 1, "end": 10, "packetSize": 3}
+task = Task( name, arguments=args )
+```
+
+Such task, defined with default decomposer and defaut runner will use the "arguments" dictionnary to:
+- create one or several command
+- run a process given as a string
+
+Here are the standard fields of "arguments":
+- **framesRange**: a list of frame ranges, each being a tuple of 3 integers: begin, end , and step values
+- **start**: the frame to render
+- **end**: the last frame to render
+- **packetSize**: the number of frame to pack together in a single command
+- **framesList**: a string indicating space-separated frame numbers [DEPRECATED SOON]
+
+If frameRange or framesList field exists in arguments, commands will be created accordingly.
+If not, but the 3 fields: "start, end, packetSize" exist, commands will be created accordingly.
+If none of those fields exist, a single command is created.
+
+The name of a command is modified to represent the frame range on wich it will work:
+For instance given the previous script, the result hierarchy will be:
+'''
+MyTask
+  |- MyTask_1_3     (a command with 3 frames)
+  |- MyTask_4_6     (a command with 3 frames)
+  |- MyTask_7_9     (a command with 3 frames)
+  `- MyTask_10_10   (last command with 1 remaining frame)
+'''
+
+Another example:
+
+```python
+name = "MyTask"
+args = {"start": 1, "end": 10, "packetSize": 3, "cmd": "my_program -f $i"}
+task = Task( name, arguments=args )
+```
+
 For example, say we want to split a Task that has a `START` and `END` into chunks of `PACKET_SIZE`, here's our Decomposer :
 
 
