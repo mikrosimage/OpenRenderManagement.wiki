@@ -17,7 +17,7 @@ It's a class that defines the execution workflow for each command.
 Runner characteristics:
 - starts **execute** method when started on a rendernode
 - can define several **arguments requirements**
-- can call utility **PuliActionHelper** to access several useful tools, for instance:
+- can use **PuliActionHelper** module to access several useful tools, for instance:
   - getting a command environment
   - printing log with default formatting
   - using a timeout on its execution
@@ -31,6 +31,18 @@ These will be used to update:
   - a custom message
   - a dict of datas to use for statistics
 
+The runner (i.e. the command) has a very limited knowledge of the graph it is executed from.
+This minimal information is set in its environment:
+
+ENV | Description
+--- | ---
+**PULI_COMMAND_ID** | id of the command
+**PULI_TASK_ID** | id of the parent task
+**PULI_TASK_NAME** | name of the parent task
+**PULI_LOG** | full path to the command log file
+
+
+Here is a commented runner example :
 
 ```python
 class TestRunner(CommandRunner):
