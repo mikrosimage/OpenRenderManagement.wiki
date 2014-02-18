@@ -79,7 +79,7 @@ class TestRunner(CommandRunner):
         # Post-process actions like updating stats
         updateCompletion(0.9)
         updateMessage("We are close to the end.")
-        updateStats( {'useful_data': "xxx" } )
+        updateStats( {'useful_data': "xyz" } )
 
         # Completion will automatically be updated to 100% when ending a command
 ```
