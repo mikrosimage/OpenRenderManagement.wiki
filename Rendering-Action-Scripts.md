@@ -27,9 +27,9 @@ During the execution, the runner has several ways to communicate with the server
 `execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)`
 
 These will be used to update:
-  - the completion level
-  - a custom message
-  - a custom dict to use for statistics  ***-- NEW in version 1.6.4***
+**updateCompletion** | the completion level, a float in range [0-1]
+**updateMessage** | a custom message string
+**updateStats** | a custom dict to use for statistics  ***-- NEW in version 1.6.4***
 
 The runner (i.e. the command) has a very limited knowledge of the graph it is executed from.
 This minimal information is set in its environment:
