@@ -28,7 +28,6 @@ During the execution, the runner has several ways to communicate with the server
 
 These will be used to update:  
 
-ENV | Description
 --- | ---
 **updateCompletion** | the completion level, a float in range [0-1]
 **updateMessage** | a custom message string
