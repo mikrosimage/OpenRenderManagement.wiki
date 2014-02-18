@@ -41,7 +41,7 @@ ENV | Description
 **PULI_TASK_NAME** | name of the parent task
 **PULI_LOG** | full path to the command log file  
 
-azd  
+
 Here is a commented runner example :
 
 ```python
