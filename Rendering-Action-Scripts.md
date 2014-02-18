@@ -29,7 +29,7 @@ During the execution, the runner has several ways to communicate with the server
 These will be used to update:
   - the completion level
   - a custom message
-  - a dict of datas to use for statistics
+  - a custom dict to use for statistics  ***-- NEW in version 1.6.4***
 
 The runner (i.e. the command) has a very limited knowledge of the graph it is executed from.
 This minimal information is set in its environment:
@@ -40,8 +40,8 @@ ENV | Description
 **PULI_TASK_ID** | id of the parent task
 **PULI_TASK_NAME** | name of the parent task
 **PULI_LOG** | full path to the command log file
-
-
+  
+  
 Here is a commented runner example :
 
 ```python
