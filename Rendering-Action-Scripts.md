@@ -23,6 +23,13 @@ Runner characteristics:
   - using a timeout on its execution
   - more information below
 
+During the execution, the runner has several ways to communicate with the server. 
+3 callbacks are passed to its '''execute()''' method that will be used to update:
+  - the completion level
+  - a custom message
+  - a dict of datas to use for statistics
+
+'''execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)'''
 
 ```python
 class TestRunner(CommandRunner):
