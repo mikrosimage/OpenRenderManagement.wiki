@@ -26,7 +26,8 @@ Runner characteristics:
 During the execution, the runner has several ways to communicate with the server, 3 callbacks are passed to its ***execute*** method :
 `execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)`
 
-These will be used to update:
+These will be used to update:  
+
 **updateCompletion** | the completion level, a float in range [0-1]
 **updateMessage** | a custom message string
 **updateStats** | a custom dict to use for statistics  ***-- NEW in version 1.6.4***
