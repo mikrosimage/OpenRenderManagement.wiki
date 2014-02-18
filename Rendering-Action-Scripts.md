@@ -23,17 +23,18 @@ Runner characteristics:
   - using a timeout on its execution
   - more information below
 
-During the execution, the runner has several ways to communicate with the server. 
-3 callbacks are passed to its ***execute*** method that will be used to update:
+During the execution, the runner has several ways to communicate with the server, 3 callbacks are passed to its ***execute*** method :
+`execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)`
+
+These will be used to update:
   - the completion level
   - a custom message
   - a dict of datas to use for statistics
 
-``` execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)
 
 ```python
 class TestRunner(CommandRunner):
-    def execute(self, arguments, updateCompletion, updateMessage):
+    def execute(self, arguments, updateCompletion, updateMessage, updateStats):
         helper = PuliActionHelper()
 
         # arguments corresponds to the dict that we added to the command in the Decomposer (cmdArgs)
@@ -52,8 +53,9 @@ class TestRunner(CommandRunner):
                             applis=helper.mapPath("/s/apps/lin"),
                             use_shave=0)
 
-        # tells Puli that we are at 10% completion :
-        updateCompletion(0.1)
+        # tells Puli that we are at 5% completion :
+        updateCompletion(0.05)
+        updateMessage("About to actually start the process.")
 
         # 
         argsList = []
@@ -62,8 +64,12 @@ class TestRunner(CommandRunner):
                          
         helper.execute(argsList, env=env)
 
-        # tells Puli that this command is now done
-        updateCompletion(1)    
+        # Post-process actions like updating stats
+        updateCompletion(0.9)
+        updateMessage("We are close to the end.")
+        updateStats( {'useful_data': "xxx" } )
+
+        # Completion will automatically be updated to 100% when ending a command
 ```
 
 ## Default Decomposer
