@@ -2,7 +2,7 @@ The dispatcher is in charge of matching jobs with ressources.
 A specific assignment process is started every 4s to ensure a right use of the renderfarm.
 
 Dispatch policy:
-
+```
 1. Check if assignment is necessary  
 2. Update proportions allowed to each job (the calculated maxRN value)  
   2.1. For each job with a userRN, reserve the indicated proportion  
@@ -17,7 +17,7 @@ Dispatch policy:
 4. For each job  
   4.1. Try to find as many RN than specified by its maxRN  
 5. Return a list of matches: command - RN  
-
+```
 
 A detailled description is given in the following chart:
 
