@@ -21,5 +21,5 @@ Dispatch policy:
 
 A detailled description is given in the following chart:
 
-![Assignment policy chart](https://github.com/mikrosimage/OpenRenderManagement/Puli/doc/img/assign_policy.png "Assignment policy")
-/blob/master/Puli/doc/img/assign_policy.png
+![Assignment policy chart](https://github.com/mikrosimage/OpenRenderManagement/blob/master/Puli/doc/img/assign_policy.png "Assignment policy")
+/Puli/doc/img/assign_policy.png
