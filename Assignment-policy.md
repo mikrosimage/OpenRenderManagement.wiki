@@ -1,7 +1,7 @@
 The dispatcher is in charge of matching jobs with ressources.
 A specific assignment process is started every 4s to ensure a right use of the renderfarm.
 
-Dispatch policy:
+General dispatch policy:
 ```
 1. Check if assignment is necessary  
 2. Update proportions allowed to each job (the calculated maxRN value)  
@@ -19,6 +19,6 @@ Dispatch policy:
 5. Return a list of matches: command - RN  
 ```
 
-A detailled description is given in the following chart:
 
+A detailled description is given in the following chart:
 ![Assignment policy chart](https://raw.githubusercontent.com/mikrosimage/OpenRenderManagement/master/Puli/doc/img/assign_policy.png "Assignment policy")
