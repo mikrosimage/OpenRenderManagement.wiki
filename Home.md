@@ -5,7 +5,7 @@ Welcome to the puli wiki!
 
 ### Manual
 [Introduction](https://github.com/mikrosimage/OpenRenderManagement/wiki/Introduction) - TODO  
-[Assignment mecanism](https://github.com/mikrosimage/OpenRenderManagement/wiki/Assignment-mecanism) - INPROGRESS  
+[Assignment policy](https://github.com/mikrosimage/OpenRenderManagement/wiki/Assignment-policy)
 
 ### API puliclient
 [Introduction to job submission](https://github.com/mikrosimage/OpenRenderManagement/wiki/Introduction-to-job-submission)  
