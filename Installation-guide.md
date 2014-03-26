@@ -18,7 +18,7 @@ It was successfully tested with OpenSuse and RedHat.
 ##### MySQL server 5.0+
 
 
-INSTALLATION
+DISPATCHER INSTALLATION
 ------------
 
 #### Creation of the database
@@ -72,3 +72,12 @@ These will tell Puli to init itself with the database that was previously create
 
 If you want to erase the database in order to have a clean start, reset these parameters to the values in the installation section.
 
+WORKER INSTALLATION
+------------
+While dispatcher manages the joblist, the actual job is executed by the worker. You need at least one worker running. Worker installed on every computer that you want to use for renderfarm needs.
+
+To get worker installed, copy the dirs in the same way as you did for dispatcher (see previous section).
+
+    python /opt/puli/scripts/workerd.py --debug --console --server 192.168.1.2 --serverport 8004
+
+Make sure to replace server IP according to your case.
