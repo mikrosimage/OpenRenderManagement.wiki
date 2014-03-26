@@ -37,7 +37,8 @@ grant all privileges on pulidb.*
 First you need to choose where will be your install dir will be. It can be either on a shared network or locally on each computer (recommended for the central dispatcher).
 For this guide, the install dir will be **`/opt/puli`**, just make sure this dir is in your PYTHONPATH.
 
-The program source folder are located in the repository `OpenRenderManagement/Puli/src` folder. From this path, you can copy `octopus` folder containing the code for the dispatcher and the worker to your install dir.
+The program source folder are located in the repository `OpenRenderManagement/Puli/src` folder. From this path, you can copy `octopus` folder containing the code for the dispatcher and the worker to your install dir. Also, make sure to copy `OpenRenderManagement/Puli/scripts`.
+
 In addition, you can copy the `tools` folder to your install dir. It contains a set of command line utilities to interact with the server.
 
 Create the folders `conf` and `logs` in the install dir.
