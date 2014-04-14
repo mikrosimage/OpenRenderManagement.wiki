@@ -121,13 +121,13 @@ If none of those fields exist, a single command is created.
 
 The name of a command is modified to represent the frame range on wich it will work:
 For instance given the previous script, the result hierarchy will be:
-'''
-- MyTask 
-  - |- MyTask_1_3     (a command with 3 frames) 
-  - |- MyTask_4_6     (a command with 3 frames) 
-  - |- MyTask_7_9     (a command with 3 frames) 
-  - `- MyTask_10_10   (last command with 1 remaining frame) 
-'''
+```
+MyTask 
+  |- MyTask_1_3     (a command with 3 frames) 
+  |- MyTask_4_6     (a command with 3 frames) 
+  |- MyTask_7_9     (a command with 3 frames) 
+  `- MyTask_10_10   (last command with 1 remaining frame) 
+```
 
 Another example:
 
