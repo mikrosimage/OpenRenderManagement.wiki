@@ -34,14 +34,14 @@ graph = Graph( 'a simple graph' )
 # To define a Task, we need 3 arguments :
 #   - its name
 #   - a runner is a python class that defines the workflow execution for a given job type. 
-#     Here, we will use GenericRunner, which simply executes a command line.
+#     Without special definition, we will use the DefaultCommandRunner, which simply executes a 
+#     command line.
 #   - an arguments dict 
 name      = "list job"
-runner    = "puliclient.contrib.generic.GenericRunner"
 arguments = {"cmd": "ls"}
 
 # Then add a new task to the graph
-graph.addNewTask( name, runner=runner, arguments=arguments )
+graph.addNewTask( name, arguments=arguments )
 
 # Finally submit the graph to the server
 graph.submit("puliserver", 8004)
