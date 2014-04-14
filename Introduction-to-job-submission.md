@@ -71,7 +71,7 @@ Property | Role
 ---|:---
 runner | a class defining the workflow execution for a given job type
 decomposer|a class creating actual commands for a new task (using its arguments dict)
-arguments|a dictionnary containing useful values for the decomposer to generate apprpriate commands
+arguments|a dictionnary containing useful values for the decomposer to generate appropriate commands (start/end frames, timeout value if needed...)
 tags|a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedBack_
 dispatchKey|the priority of this task
 ramUse|the minimum amount of memory needed to handle this task
@@ -124,6 +124,5 @@ Several examples are given in the [following guide](submission-examples).
 
 
 ### NOTES
-- timeout can ba handled via the runner class
-- hard timeout can also be set on the worker via the CommandWatcher start module
+- timeout can be handled via the runner class
 
