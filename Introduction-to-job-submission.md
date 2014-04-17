@@ -12,7 +12,7 @@ A **Command** is the lowest execution level, it is ultimately a computer command
 
 For a common pipeline, users will create and use graphs like this one: 
 ```
-* MyShot _<- common production info stored here_
+* **MyShot**
   - preprocess (a task with a single command creating an aggregated scene file)
   - render (a task containing the actual rendering commands)
     - command: render frame 1
