@@ -20,12 +20,12 @@ For a common pipeline, users will create and use graphs like this one:
     - command: render frame n
   - postprocess ( a task with an ffmpeg command to create a movie from the rendered sequence)
 
-**The top-level node (a task group or a task) usually has a particular meaning in the pipe.**
-**It is commonly defined with the following tags (see later for tags definition):**
-**- type: used by the production management and eventuelly defines a specific icon in Puli's GUI**
-**- prod/shot: production and shot names**
-**- nbFrames: the number of frames in the whole graph**
-**- imageFolder: the destination folder for output data**
+**The top-level node (a task group or a task) usually has a particular meaning in the pipe.** 
+**It is commonly defined with the following tags (see later for tags definition):** 
+**- type: used by the production management and eventuelly defines a specific icon in Puli's GUI** 
+**- prod/shot: production and shot names** 
+**- nbFrames: the number of frames in the whole graph** 
+**- imageFolder: the destination folder for output data** 
 
 ### A simple example 
 
