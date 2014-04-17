@@ -38,7 +38,8 @@ Let's write a job that will execute the 'ls' command :
 from puliclient import Task, Graph
 
 # First we create a graph
-graph = Graph( 'a simple graph' )
+tags= { "type": "JobType", "prod":"prodName", "shot":"shotName" }
+graph = Graph( 'a simple graph', tags=tags )
 
 # To define a Task, we need 3 arguments :
 #   - its name
