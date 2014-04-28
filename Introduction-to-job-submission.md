@@ -86,7 +86,7 @@ tags|a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedB
 dispatchKey|the priority of this task
 ramUse|the minimum amount of memory needed to handle this task
 lic|one or several licences constraint
-timer|a timer to delay the beginning of this task
+timer|a timestamp indicating when a job is allowed to start
 minNbCores|the minimum number of cores needed to handle this task
 maxNbCores|the maximum number of cores needed to handle this task
 
