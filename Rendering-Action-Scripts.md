@@ -32,7 +32,8 @@ Callback | Description
 --- | ---
 **updateCompletion** | the completion level, a float in range [0-1]
 **updateMessage** | a custom message string
-**updateStats** | a custom dict to use for statistics  ***-- NEW in version 1.6.4***
+**updateLicense** | a dict to release a specific license token ***-- NEW in version 1.6.9***
+**updateStats** | a custom dict to use for statistics
 
 The runner (i.e. the command) has a very limited knowledge of the graph it is executed from.
 This minimal information is set in its environment:
@@ -72,12 +73,12 @@ class TestRunner(CommandRunner):
         updateCompletion(0.05)
         updateMessage("About to actually start the process.")
 
-        # 
-        argsList = []
-        for arg, value in arguments.items():
-            argsList += [arg, value]
-                         
-        helper.execute(argsList, env=env)
+        # At this moment we can release a license token
+        licInfo = { "licenseName":"shave", "action":"release" }
+        updateLicense( licInfo )
+
+        # Do important work here
+        # ...
 
         # Post-process actions like updating stats
         updateCompletion(0.9)
