@@ -109,11 +109,10 @@ Such task, defined with default decomposer and defaut runner will use the "argum
 - run a process given as a string
 
 Here are the standard fields of "arguments":
-- **framesRange**: a list of frame ranges, each being a tuple of 3 integers: begin, end , and step values
 - **start**: the frame to render
 - **end**: the last frame to render
 - **packetSize**: the number of frame to pack together in a single command
-- **framesList**: a string indicating space-separated frame numbers [DEPRECATED SOON]
+- **framesList**: a string indicating space-separated frame numbers
 - **timeout**: [optionnal] the max number of seconds allowed for the job execution. After this delay, the process will end and raise a TimeoutException.
 
 If frameRange or framesList field exists in arguments, commands will be created accordingly.
