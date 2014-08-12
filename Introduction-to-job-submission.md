@@ -97,7 +97,7 @@ This dictionnary can hold custom tags but some _specific_ tags are used by Puli 
 
 |Name | Role |
 | --- | :--- |
-| **type** | allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...) |
+| **type** | allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...), this valuewill be used to display an informationnal icon for each task |
 | **prod** | a production name, allows to sort/filter jobs by production |
 | **shot** | a shot name (previously "plan"), used to sort jobs  |
 | **plan** | DEPRECATED, use shot instead | 
