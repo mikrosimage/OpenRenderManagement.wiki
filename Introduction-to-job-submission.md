@@ -96,8 +96,8 @@ maxNbCores|the maximum number of cores needed to handle this task
 This dictionnary can hold custom tags but some _specific_ tags are used by Puli and its GUI tool FeedBack.  
 
 |Name | Role |
-| --- | :--- |
-| **type** | allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...), this valuewill be used to display an informationnal icon for each task |
+| ------- | :--- |
+| **type** | allows to sort and filter jobs in GUI (supported jobs include: mtoa, nuke, mentalray, maya, katana, playblast...). This value will be used to display an informationnal icon for each task |
 | **prod** | a production name, allows to sort/filter jobs by production |
 | **shot** | a shot name (previously "plan"), used to sort jobs  |
 | **plan** | DEPRECATED, use shot instead | 
