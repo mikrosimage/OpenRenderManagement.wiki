@@ -17,14 +17,15 @@ It's a class that defines the execution workflow for each command.
 Runner characteristics:
 - starts **execute** method when started on a rendernode
 - can define several **arguments requirements**
+- can raise CommandError or CommandDone exception (with a message) to inform the worker of a specific ending
 - can use **PuliActionHelper** module to access several useful tools, for instance:
   - getting a command environment
   - printing log with default formatting
   - using a timeout on its execution
   - more information below
 
-During the execution, the runner has several ways to communicate with the server, 3 callbacks are passed to its ***execute*** method :
-`execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateStatsCallback)`
+During the execution, the runner has several ways to communicate with the server, 4 callbacks are passed to its ***execute*** method :
+`execute(self, arguments, updateCompletionCallback, updateMessageCallback, updateLicenseCallback, updateStatsCallback)`
 
 These will be used to update:  
 
@@ -32,7 +33,7 @@ Callback | Description
 --- | ---
 **updateCompletion** | the completion level, a float in range [0-1]
 **updateMessage** | a custom message string
-**updateLicense** | a dict to release a specific license token ***-- NEW in version 1.6.9***
+**updateLicense** | a dict to release a specific license token
 **updateStats** | a custom dict to use for statistics
 
 The runner (i.e. the command) has a very limited knowledge of the graph it is executed from.
@@ -78,7 +79,12 @@ class TestRunner(CommandRunner):
         updateLicense( licInfo )
 
         # Do important work here
-        # ...
+        try:
+            # Proper action
+            # ...
+        except Exception, e:
+            # Use specific exception to inform the worker of an error
+            raise CommandError("error message")
 
         # Post-process actions like updating stats
         updateCompletion(0.9)
