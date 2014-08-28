@@ -14,6 +14,7 @@ It was successfully tested with OpenSuse and RedHat.
    * MySQL-python
    * python-sqlobject
    * python-tornado
+   * python-psutil
 
 ##### MySQL server 5.0+
 
