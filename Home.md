@@ -4,7 +4,7 @@ Welcome to the puli wiki!
 [Installation guide](https://github.com/mikrosimage/OpenRenderManagement/wiki/Installation-guide)
 
 ### Manual
-[Introduction](https://github.com/mikrosimage/OpenRenderManagement/wiki/Introduction)
+[Introduction](https://github.com/mikrosimage/OpenRenderManagement/wiki/Introduction)  
 [Assignment policy](https://github.com/mikrosimage/OpenRenderManagement/wiki/Assignment-policy)
 
 ### API puliclient
