@@ -77,18 +77,18 @@ It has a name and other arguments similar to the task's arguments.
 A node of the node that can contain commands i.e. processes that will be executed on a rendernode.  
 Important properties are:
 
-Property | Role
----|:---
-runner | a class defining the workflow execution for a given job type
-decomposer|a class creating actual commands for a new task (using its arguments dict)
-arguments|a dictionnary containing useful values for the decomposer to generate appropriate commands (start/end frames, timeout value if needed...)
-tags|a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedBack_
-dispatchKey|the priority of this task
-ramUse|the minimum amount of memory needed to handle this task
-lic|one or several licences constraint
-timer|a timestamp indicating when a job is allowed to start
-minNbCores|the minimum number of cores needed to handle this task
-maxNbCores|the maximum number of cores needed to handle this task
+Property | Type | Role
+---|---|:---
+**runner**| string | name of the class defining the workflow execution for a given job type
+**decomposer**| string | name of the class creating actual commands for a new task (using its arguments dict)
+**arguments**| dict | a dictionnary containing useful values for the decomposer to generate appropriate commands (start/end frames, timeout value if needed...)
+**tags**| dict | a dictionnary of values, some of wich are used by _Puli_ and the GUI _FeedBack_
+**dispatchKey**| int | the priority of this task
+**ramUse**| int | the minimum amount (in **MB**) of memory needed to handle this task
+**lic**| string | one or several licences constraint separated by **&**
+**timer**| int | a timestamp indicating when a job is allowed to start
+**minNbCores**| int | the minimum number of cores needed to handle this task
+**maxNbCores**| int | the maximum number of cores needed to handle this task
 
 
 
