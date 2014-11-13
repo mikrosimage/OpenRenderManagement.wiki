@@ -225,10 +225,10 @@ will, at submit time, become:
     task3 depends on task1
 
 Here are the types of dependencies that we will check:  
-1. a task waits the end of another task  
-2. a task waits the end of a taskgroup  
-3. a taskgroup waits the end of a task  
-4. a taskgroup waits the end of a taskgroup  
+1. a task waits for the end of another task  
+2. a task waits for the end of a taskgroup  
+3. a taskgroup waits for the end of a task  
+4. a taskgroup waits for the end of a taskgroup  
 
 ```python
 # coding: utf-8
@@ -240,7 +240,7 @@ defaultTags =  { "prod":"test", "shot":"test" }
 defaultDecomposer = "puliclient.contrib.generic.GenericDecomposer"
 
 #
-# 1. a task waits the end of another task
+# 1. a task waits for the end of another task
 #
 graph = Graph('1st case', tags=defaultTags)
 task1 = graph.addNewTask( name="task1", arguments=defaultArgs, tags=defaultTags, decomposer=defaultDecomposer )
@@ -250,7 +250,7 @@ graph.addEdges( [(task1, task2)] )
 graph.submit("pulitest", 8004)
 
 #
-# 2. a task waits the end of a taskgroup
+# 2. a task waits for the end of a taskgroup
 #
 graph = Graph('2nd case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
@@ -262,7 +262,7 @@ graph.addEdges( [(tg1, task3)] )
 graph.submit("pulitest", 8004)
 
 #
-# 3. a taskgroup waits the end of a task
+# 3. a taskgroup waits for the end of a task
 #
 graph = Graph('3rd case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
@@ -274,7 +274,7 @@ graph.addEdges( [ (task3, tg1) ] )
 graph.submit("pulitest", 8004)
 
 #
-# 4. a taskgroup waits the end of another taskgroup
+# 4. a taskgroup waits for the end of another taskgroup
 #
 graph = Graph('4th case', tags=defaultTags)
 tg1 = graph.addNewTaskGroup( name="TG1" )
