@@ -224,7 +224,7 @@ will, at submit time, become:
     task2 depends on task1
     task3 depends on task1
 
-Here are the types of dependencies that will we check:  
+Here are the types of dependencies that we will check:  
 1. a task waits the end of another task  
 2. a task waits the end of a taskgroup  
 3. a taskgroup waits the end of a task  
