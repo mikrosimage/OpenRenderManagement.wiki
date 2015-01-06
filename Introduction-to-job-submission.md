@@ -86,9 +86,9 @@ Property | Type | Role
 **dispatchKey**| int | the priority of this task
 **ramUse**| int | the minimum amount (in **MB**) of memory needed to handle this task
 **lic**| string | one or several licences constraint separated by **&**
-**timer**| int | a timestamp indicating when a job is allowed to start
-**minNbCores**| int | the minimum number of cores needed to handle this task
-**maxNbCores**| int | the maximum number of cores needed to handle this task
+**timer**| int | a timestamp indicating when a job is allowed to start (nb seconds since EPOCH)
+**maxAttempt**| int | number of time a command is executed before being considered as ERROR
+
 
 
 
