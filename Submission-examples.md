@@ -12,7 +12,7 @@ graph = Graph( 'a simple graph' )
 # To define a Task, we need 3 arguments :
 #   - its name
 #   - a runner is a python class that defines the workflow execution for a given job type. 
-#     Here, we will use GenericRunner, which simply executes a command line.
+#     Here, we will use the default runner which simply executes a command line.
 #   - an arguments dict 
 name      = "list job"
 runner    = "puliclient.jobs.DefaultCommandRunner"
@@ -46,7 +46,7 @@ defaultArgs =  { "cmd":"sleep 30", "start":1, "end":10, "packetSize":1, "prod":"
 defaultTags =  { "prod":"test", "shot":"test" }
 
 # A decomposer will analyze the arguments and decompose the process into one or several commands.
-# GenericDecomposer will take into account: start, end and packetSize values to create
+# DefaultTaskDecomposer will take into account: start, end and packetSize values to create
 # several sub commands. Commands will go from start to end grouped by packetSize frames.
 defaultDecomposer = "puliclient.jobs.DefaultTaskDecomposer"
 
